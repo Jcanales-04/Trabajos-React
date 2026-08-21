@@ -15,7 +15,7 @@ interface FormErrors {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const ContactForm = () => {
-  // 3. Manejo de estado centralizado y tipado
+
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
     email: '',
@@ -24,7 +24,6 @@ export const ContactForm = () => {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
 
-  // 4. Lógica de validación dinámica
   const validateField = (name: keyof ContactFormData, value: string): string => {
     switch (name) {
       case 'name':
@@ -43,7 +42,6 @@ export const ContactForm = () => {
     
     setFormData(prev => ({ ...prev, [name]: value }));
     
-    // Validamos en tiempo real para mejorar la UX
     const errorMsg = validateField(name as keyof ContactFormData, value);
     setErrors(prev => ({
       ...prev,
@@ -61,7 +59,6 @@ export const ContactForm = () => {
     e.preventDefault();
     
     if (isFormValid) {
-      // Aquí simularíamos la llamada a una API (ej. fetch a tu backend)
       console.log('Datos listos para enviar:', formData);
       setIsSubmitted(true);
       
@@ -88,7 +85,6 @@ export const ContactForm = () => {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Campo: Nombre */}
           <div className="flex flex-col">
             <label htmlFor="name" className="text-green-300 font-bold mb-2 uppercase text-sm">
               Tu Nombre
@@ -106,7 +102,6 @@ export const ContactForm = () => {
             {errors.name && <span className="text-red-400 text-sm mt-1 font-semibold">{errors.name}</span>}
           </div>
 
-          {/* Campo: Email */}
           <div className="flex flex-col">
             <label htmlFor="email" className="text-green-300 font-bold mb-2 uppercase text-sm">
               Correo Electrónico
